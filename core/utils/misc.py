@@ -1200,7 +1200,7 @@ int fp8_add_stochastic(int num1, int num2, int _vectorisation_idx){
     unsigned char sign2, exp2, abs_val2, is_normal2;
     unsigned char magnitude_factor, aux_val;
     unsigned char int_repr1_abs, int_repr2_abs, aligned_repr2, aux_int_repr;
-    unsigned char sticky_bit, low_prob_len, low_prob, lfsr, lower_factor, discarded_bits, round_factor;
+    unsigned char sticky_bit, low_prob_len, lfsr, lower_factor, discarded_bits, round_factor;
     unsigned char result, result_sign, result_exp, trunc_result, result_abs;
     unsigned char carry, num_leading_zero=0, num_shifts, aux_shift;
     bool opposite_signs;
@@ -1276,7 +1276,7 @@ int fp8_add_stochastic(int num1, int num2, int _vectorisation_idx){
     lower_factor = 7 - num_leading_zero;
     if (magnitude_factor>lower_factor && int_repr2_abs!=0){
         low_prob_len = magnitude_factor - 7 + num_leading_zero;
-        low_prob = floor(rand(_vectorisation_idx) * (1 << low_prob_len));
+        const int low_prob = floor(rand(_vectorisation_idx) * (1 << low_prob_len));
         sticky_bit = low_prob == (1 << low_prob_len) - 1;
     } else {
         sticky_bit = 0;
